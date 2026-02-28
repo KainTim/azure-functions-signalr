@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Feed — Twitter-like</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <span class="logo">⚡ AzureFeed</span>
+      <div class="user-area">
+        <span class="user-label">Posting as:</span>
+        <input id="username-input" type="text" placeholder="Your name…" maxlength="30" />
+      </div>
+      <span id="connection-status" class="status disconnected">● Disconnected</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Compose box -->
+    <div class="compose-card">
+      <textarea
+        id="post-content"
+        placeholder="What's happening?"
+        maxlength="280"
+        rows="3"
+      ></textarea>
+      <div class="compose-footer">
+        <span id="char-count" class="char-count">280</span>
+        <button id="post-btn" class="btn btn-primary" disabled>Post</button>
+      </div>
+    </div>
+
+    <!-- Live indicator -->
+    <div class="live-bar">
+      <span class="live-dot"></span> Live feed
+    </div>
+
+    <!-- Feed -->
+    <div id="feed" class="feed">
+      <div class="empty-feed">No posts yet. Be the first! 🚀</div>
+    </div>
+
+  </main>
+
+  <!-- Comment modal / inline panel template is rendered dynamically -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.0/dist/browser/signalr.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

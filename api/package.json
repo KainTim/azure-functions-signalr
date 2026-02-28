@@ -1,0 +1,24 @@
+{
+  "name": "azure-functions-signalr-api",
+  "version": "1.0.0",
+  "description": "Twitter-like feed with Azure Functions and SignalR",
+  "main": "dist/src/functions/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "prestart": "npm run build",
+    "start": "func start",
+    "dev": "concurrently \"npm run watch\" \"npm run start\""
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^9.0.8",
+    "concurrently": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
